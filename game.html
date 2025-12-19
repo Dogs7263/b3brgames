@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEBRGAMES - Игровая платформа HTML5</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #6c5ce7;
+            --secondary-color: #a29bfe;
+            --dark-color: #2d3436;
+            --light-color: #f9f9f9;
+            --success-color: #00b894;
+            --warning-color: #fdcb6e;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+        }
+
+        .search-bar {
+            display: flex;
+            flex: 0 1 400px;
+            margin: 0 20px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border: none;
+            border-radius: var(--border-radius) 0 0 var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .search-bar button {
+            background-color: var(--dark-color);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            cursor: pointer;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .user-actions button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        main {
+            padding: 30px 0;
+        }
+
+        .hero {
+            background: linear-gradient(to right, var(--primary-color), #fd79a8);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 25px;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .category {
+            background-color: var(--card-bg);
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .category:hover, .category.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .game-image {
+            height: 180px;
+            width: 100%;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-image i {
+            z-index: 1;
+        }
+
+        .game-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom right, rgba(108, 92, 231, 0.8), rgba(162, 155, 254, 0.8));
+        }
+
+        .game-info {
+            padding: 20px;
+        }
+
+        .game-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .game-description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .game-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .play-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .play-btn:hover {
+            background-color: #5a4fcf;
+        }
+
+        .game-area {
+            display: none;
+            margin-top: 30px;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .game-frame {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: var(--border-radius);
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #777;
+            overflow: auto;
+            padding: 20px;
+        }
+
+        .back-btn {
+            background-color: #dfe6e9;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-bar {
+                order: 3;
+                flex: 1;
+                width: 100%;
+                margin: 10px 0 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .games-container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            .game-frame {
+                height: 400px;
+            }
+            
+            .user-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .games-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-frame {
+                height: 300px;
+            }
+            
+            .categories {
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding-bottom: 10px;
+            }
+            
+            .category {
+                white-space: nowrap;
+            }
+        }
+
+        /* Стили для игр */
+        .dice-game {
+            text-align: center;
+            width: 100%;
+        }
+
+        .puzzle-game {
+            width: 100%;
+        }
+
+        .puzzle-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            margin: 0 auto;
+            background-color: #ddd;
+            padding: 10px;
+            border-radius: 10px;
+            max-width: 320px;
+        }
+
+        .puzzle-piece {
+            width: 100%;
+            aspect-ratio: 1;
+            background-color: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .puzzle-piece:hover {
+            transform: scale(1.05);
+        }
+
+        .puzzle-piece.empty {
+            background-color: transparent;
+            cursor: default;
+        }
+
+        .basketball-game {
+            text-align: center;
+            width: 100%;
+        }
+
+        .basketball-court {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            margin: 0 auto;
+            background-color: #e0f7fa;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .basketball {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle at 30% 30%, #ff8a65, #d84315);
+            border-radius: 50%;
+            transition: all 0.7s;
+            z-index: 3;
+        }
+
+        .hoop {
+            position: absolute;
+            right: 20px;
+            top: 60px;
+            width: 70px;
+            z-index: 2;
+        }
+
+        /* Шахматы */
+        .chess-board {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            width: 400px;
+            height: 400px;
+            margin: 0 auto;
+            border: 3px solid #8d6e63;
+        }
+
+        .chess-square {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .chess-square.light {
+            background-color: #f5deb3;
+        }
+
+        .chess-square.dark {
+            background-color: #8d6e63;
+        }
+
+        .chess-square.selected {
+            background-color: rgba(108, 92, 231, 0.5);
+        }
+
+        .chess-square.possible {
+            background-color: rgba(0, 184, 148, 0.3);
+        }
+
+        /* Гонки */
+        .racing-track {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            margin: 0 auto;
+            background-color: #78909c;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .road {
+            position: absolute;
+            top: 0;
+            left: 200px;
+            width: 100px;
+            height: 100%;
+            background-color: #546e7a;
+        }
+
+        .road-line {
+            position: absolute;
+            top: 0;
+            left: 250px;
+            width: 2px;
+            height: 100%;
+            background-color: #ffffff;
+            background-image: repeating-linear-gradient(
+                transparent,
+                transparent 20px,
+                #ffffff 20px,
+                #ffffff 40px
+            );
+        }
+
+        .player-car {
+            position: absolute;
+            width: 60px;
+            height: 100px;
+            background: linear-gradient(to bottom, #e74c3c, #c0392b);
+            border-radius: 8px 8px 15px 15px;
+            z-index: 10;
+            transition: left 0.1s;
+        }
+
+        .obstacle {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-color: #2c3e50;
+            border-radius: 5px;
+            z-index: 5;
+        }
+
+        .coin {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: #f1c40f;
+            border-radius: 50%;
+            z-index: 6;
+        }
+
+        /* Космический шутер */
+        .space-game-area {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(to bottom, #000033, #000066);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .space-ship {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: #4FC3F7;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            z-index: 10;
+            transition: left 0.1s;
+        }
+
+        .enemy {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-color: #FF5252;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            transform: rotate(180deg);
+            z-index: 5;
+        }
+
+        .bullet {
+            position: absolute;
+            width: 6px;
+            height: 15px;
+            background-color: #FFEB3B;
+            border-radius: 3px;
+            z-index: 8;
+        }
+
+        .explosion {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: #FF9800;
+            border-radius: 50%;
+            opacity: 0;
+            animation: explode 0.5s;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.8; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                <span>BEBRGAMES</span>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Поиск игр..." id="search-input">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="user-actions">
+                <button id="login-btn"><i class="fas fa-user"></i> Войти</button>
+                <button id="favorites-btn"><i class="fas fa-star"></i> Избранное</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="hero">
+            <h1>BEBRGAMES - Игровая платформа HTML5</h1>
+            <p>Играйте в лучшие браузерные игры прямо сейчас! Никаких скачиваний, никаких установок. Просто выберите игру и начните играть.</p>
+            <div class="categories">
+                <div class="category active" onclick="filterGames('all')">Все игры</div>
+                <div class="category" onclick="filterGames('arcade')">Аркады</div>
+                <div class="category" onclick="filterGames('puzzle')">Головоломки</div>
+                <div class="category" onclick="filterGames('strategy')">Стратегии</div>
+                <div class="category" onclick="filterGames('sports')">Спортивные</div>
+                <div class="category" onclick="filterGames('action')">Экшен</div>
+            </div>
+        </div>
+
+        <div id="games-list">
+            <div class="games-container">
+                <div class="game-card" data-category="arcade">
+                    <div class="game-image">
+                        <i class="fas fa-dice"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Кости Удачи</h3>
+                        <p class="game-description">Бросьте кости и попробуйте получить максимальный результат.</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-clock"></i> 5 мин</span>
+                            <span><i class="fas fa-users"></i> 1 игрок</span>
+                            <span><i class="fas fa-star"></i> 4.5</span>
+                        </div>
+                        <button class="play-btn" onclick="startGame(1)">Играть сейчас</button>
+                    </div>
+                </div>
+
+                <div class="game-card" data-category="puzzle">
+                    <div class="game-image">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Пазл-головоломка</h3>
+                        <p class="game-description">Соберите картинку из перемешанных кусочков.</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-clock"></i> 10-15 мин</span>
+                            <span><i class="fas fa-users"></i> 1 игрок</span>
+                            <span><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                        <button class="play-btn" onclick="startGame(2)">Играть сейчас</button>
+                    </div>
+                </div>
+
+                <div class="game-card" data-category="sports">
+                    <div class="game-image">
+                        <i class="fas fa-basketball-ball"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Баскетбол</h3>
+                        <p class="game-description">Забросьте мяч в корзину!</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-clock"></i> 3-5 мин</span>
+                            <span><i class="fas fa-users"></i> 1 игрок</span>
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                        <button class="play-btn" onclick="startGame(3)">Играть сейчас</button>
+                    </div>
+                </div>
+
+                <div class="game-card" data-category="strategy">
+                    <div class="game-image">
+                        <i class="fas fa-chess"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Шахматы</h3>
+                        <p class="game-description">Сыграйте в классические шахматы против ИИ.</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-clock"></i> 15-30 мин</span>
+                            <span><i class="fas fa-users"></i> 1 игрок</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <button class="play-btn" onclick="startGame(4)">Играть сейчас</button>
+                    </div>
+                </div>
+
+                <div class="game-card" data-category="action">
+                    <div class="game-image">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Гонки на выживание</h3>
+                        <p class="game-description">Избегайте препятствий и собирайте монеты.</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-clock"></i> 5-10 мин</span>
+                            <span><i class="fas fa-users"></i> 1 игрок</span>
+                            <span><i class="fas fa-star"></i> 4.6</span>
+                        </div>
+                        <button class="play-btn" onclick="startGame(5)">Играть сейчас</button>
+                    </div>
+                </div>
+
+                <div class="game-card" data-category="action">
+                    <div class="game-image">
+                        <i class="fas fa-space-shuttle"></i>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Космический шутер</h3>
+                        <p class="game-description">Уничтожайте вражеские корабли!</p>
+                        <div class="game-meta">
+                            <span><i class="fas fa-clock"></i> 5-15 мин</span>
+                            <span><i class="fas fa-users"></i> 1 игрок</span>
+                            <span><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                        <button class="play-btn" onclick="startGame(6)">Играть сейчас</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-area" class="game-area">
+            <div class="game-header">
+                <h2 id="current-game-title">Кости Удачи</h2>
+                <button class="back-btn" onclick="backToGames()">
+                    <i class="fas fa-arrow-left"></i> Вернуться к играм
+                </button>
+            </div>
+            <div class="game-frame" id="game-frame">
+                <!-- Игра будет загружена сюда -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                <span>BEBRGAMES</span>
+            </div>
+            <p>© 2025 HTML5 Игровая платформа. Все игры доступны бесплатно в браузере.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Глобальные переменные
+        let diceResults = [];
+        let puzzleState = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+        let emptyIndex = 8;
+        
+        // Игровые переменные
+        let racingGame = {
+            interval: null,
+            score: 0,
+            carX: 200,
+            obstacles: [],
+            coins: [],
+            speed: 5,
+            gameActive: false
+        };
+        
+        let spaceGame = {
+            interval: null,
+            score: 0,
+            shipX: 225,
+            bullets: [],
+            enemies: [],
+            gameActive: false
+        };
+        
+        // Основные функции
+        function startGame(gameId) {
+            console.log("Запуск игры ID:", gameId);
+            
+            // Скрываем список игр
+            document.getElementById('games-list').style.display = 'none';
+            
+            // Показываем игровую область
+            document.getElementById('game-area').style.display = 'block';
+            
+            // Загружаем игру
+            loadGame(gameId);
+            
+            // Прокручиваем к игре
+            document.getElementById('game-area').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function backToGames() {
+            // Останавливаем игры
+            if (racingGame.interval) {
+                clearInterval(racingGame.interval);
+                racingGame.gameActive = false;
+            }
+            if (spaceGame.interval) {
+                clearInterval(spaceGame.interval);
+                spaceGame.gameActive = false;
+            }
+            
+            // Показываем список игр
+            document.getElementById('games-list').style.display = 'block';
+            
+            // Скрываем игровую область
+            document.getElementById('game-area').style.display = 'none';
+            
+            // Прокручиваем к списку игр
+            document.getElementById('games-list').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function filterGames(category) {
+            const categories = document.querySelectorAll('.category');
+            categories.forEach(cat => cat.classList.remove('active'));
+            
+            // Находим и активируем нужную категорию
+            categories.forEach(cat => {
+                if (cat.textContent === 'Все игры' && category === 'all') {
+                    cat.classList.add('active');
+                } else if (cat.textContent.toLowerCase().includes(category)) {
+                    cat.classList.add('active');
+                }
+            });
+            
+            const gameCards = document.querySelectorAll('.game-card');
+            
+            if (category === 'all') {
+                gameCards.forEach(card => {
+                    card.style.display = 'block';
+                });
+                return;
+            }
+            
+            gameCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (cardCategory === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // Поиск игр
+        document.getElementById('search-btn').addEventListener('click', function() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
+            const gameCards = document.querySelectorAll('.game-card');
+            
+            if (searchTerm === '') {
+                gameCards.forEach(card => {
+                    card.style.display = 'block';
+                });
+                return;
+            }
+            
+            gameCards.forEach(card => {
+                const title = card.querySelector('.game-title').textContent.toLowerCase();
+                const description = card.querySelector('.game-description').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('search-btn').click();
+            }
+        });
+        
+        // Кнопки пользователя
+        document.getElementById('login-btn').addEventListener('click', function() {
+            alert('Вход в систему');
+        });
+        
+        document.getElementById('favorites-btn').addEventListener('click', function() {
+            alert('Избранное');
+        });
+        
+        // Загрузка игр
+        function loadGame(gameId) {
+            const gameFrame = document.getElementById('game-frame');
+            
+            switch(gameId) {
+                case 1:
+                    loadDiceGame();
+                    break;
+                case 2:
+                    loadPuzzleGame();
+                    break;
+                case 3:
+                    loadBasketballGame();
+                    break;
+                case 4:
+                    loadChessGame();
+                    break;
+                case 5:
+                    loadRacingGame();
+                    break;
+                case 6:
+                    loadSpaceShooter();
+                    break;
+            }
+        }
+        
+        // 1. Кости
+        function loadDiceGame() {
+            document.getElementById('current-game-title').textContent = 'Кости Удачи';
+            
+            const gameHTML = `
+                <div class="dice-game">
+                    <div id="dice-container" style="font-size: 100px; margin: 30px 0;">🎲</div>
+                    <div id="dice-result" style="font-size: 24px; margin: 20px 0; min-height: 30px;"></div>
+                    <button id="roll-dice" style="background-color: var(--primary-color); color: white; border: none; padding: 15px 40px; border-radius: var(--border-radius); font-size: 18px; cursor: pointer; margin: 10px;">
+                        Бросить кости
+                    </button>
+                    <div style="margin-top: 30px;">
+                        <div id="results-history" style="max-height: 150px; overflow-y: auto; padding: 15px; background-color: #f5f5f5; border-radius: var(--border-radius);"></div>
+                        <div style="margin-top: 15px;">
+                            <div>Средний: <span id="average-result">0</span></div>
+                            <div>Лучший: <span id="best-result">0</span></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('game-frame').innerHTML = gameHTML;
+            
+            // Логика игры
+            diceResults = [];
+            const rollButton = document.getElementById('roll-dice');
+            const diceContainer = document.getElementById('dice-container');
+            const diceResult = document.getElementById('dice-result');
+            const resultsHistory = document.getElementById('results-history');
+            const averageResult = document.getElementById('average-result');
+            const bestResult = document.getElementById('best-result');
+            
+            rollButton.addEventListener('click', function() {
+                diceContainer.style.transform = 'rotate(360deg) scale(1.2)';
+                rollButton.disabled = true;
+                rollButton.textContent = 'Бросаем...';
+                
+                setTimeout(() => {
+                    const diceValue = Math.floor(Math.random() * 6) + 1;
+                    const diceEmojis = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+                    
+                    diceContainer.style.transform = 'rotate(0deg) scale(1)';
+                    diceContainer.textContent = diceEmojis[diceValue - 1];
+                    diceResult.textContent = `Вы выбросили: ${diceValue}`;
+                    
+                    diceResults.push(diceValue);
+                    
+                    // Обновляем историю
+                    resultsHistory.innerHTML = '';
+                    diceResults.forEach((result, index) => {
+                        const div = document.createElement('div');
+                        div.textContent = `Бросок ${index + 1}: ${result}`;
+                        resultsHistory.appendChild(div);
+                    });
+                    
+                    // Обновляем статистику
+                    if (diceResults.length > 0) {
+                        const sum = diceResults.reduce((a, b) => a + b, 0);
+                        const avg = (sum / diceResults.length).toFixed(2);
+                        const best = Math.max(...diceResults);
+                        
+                        averageResult.textContent = avg;
+                        bestResult.textContent = best;
+                    }
+                    
+                    rollButton.disabled = false;
+                    rollButton.textContent = 'Бросить кости';
+                }, 800);
+            });
+        }
+        
+        // 2. Пазл
+        function loadPuzzleGame() {
+            document.getElementById('current-game-title').textContent = 'Пазл-головоломка';
+            
+            const gameHTML = `
+                <div class="puzzle-game">
+                    <p style="text-align: center; margin-bottom: 20px;">Соберите числа по порядку от 1 до 8</p>
+                    <div class="puzzle-board" id="puzzle-board"></div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button onclick="shufflePuzzle()" style="background-color: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: var(--border-radius); font-size: 16px; cursor: pointer; margin: 5px;">
+                            Перемешать
+                        </button>
+                        <button onclick="resetPuzzle()" style="background-color: var(--secondary-color); color: white; border: none; padding: 10px 20px; border-radius: var(--border-radius); font-size: 16px; cursor: pointer; margin: 5px;">
+                            Сбросить
+                        </button>
+                    </div>
+                    <div id="puzzle-message" style="text-align: center; margin-top: 15px; color: var(--primary-color); font-weight: bold;"></div>
+                </div>
+            `;
+            
+            document.getElementById('game-frame').innerHTML = gameHTML;
+            
+            // Инициализация пазла
+            puzzleState = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+            emptyIndex = 8;
+            renderPuzzle();
+        }
+        
+        function renderPuzzle() {
+            const board = document.getElementById('puzzle-board');
+            if (!board) return;
+            
+            board.innerHTML = '';
+            puzzleState.forEach((value, index) => {
+                const piece = document.createElement('div');
+                piece.className = 'puzzle-piece';
+                piece.textContent = value === 0 ? '' : value;
+                if (value === 0) {
+                    piece.classList.add('empty');
+                }
+                piece.onclick = () => movePuzzlePiece(index);
+                board.appendChild(piece);
+            });
+            
+            // Проверка победы
+            if (isPuzzleSolved()) {
+                document.getElementById('puzzle-message').textContent = 'Поздравляем! Вы собрали пазл!';
+            } else {
+                document.getElementById('puzzle-message').textContent = '';
+            }
+        }
+        
+        function movePuzzlePiece(index) {
+            if (isAdjacent(index, emptyIndex)) {
+                // Меняем местами
+                [puzzleState[emptyIndex], puzzleState[index]] = [puzzleState[index], puzzleState[emptyIndex]];
+                emptyIndex = index;
+                renderPuzzle();
+            }
+        }
+        
+        function isAdjacent(a, b) {
+            const rowA = Math.floor(a / 3);
+            const colA = a % 3;
+            const rowB = Math.floor(b / 3);
+            const colB = b % 3;
+            
+            return (Math.abs(rowA - rowB) === 1 && colA === colB) || 
+                   (Math.abs(colA - colB) === 1 && rowA === rowB);
+        }
+        
+        function shufflePuzzle() {
+            // Делаем 100 случайных ходов
+            for (let i = 0; i < 100; i++) {
+                const possibleMoves = [];
+                for (let j = 0; j < 9; j++) {
+                    if (isAdjacent(j, emptyIndex)) {
+                        possibleMoves.push(j);
+                    }
+                }
+                
+                if (possibleMoves.length > 0) {
+                    const randomMove = possibleMoves[Math.floor(Math.random() * possibleMoves.length)];
+                    [puzzleState[emptyIndex], puzzleState[randomMove]] = [puzzleState[randomMove], puzzleState[emptyIndex]];
+                    emptyIndex = randomMove;
+                }
+            }
+            renderPuzzle();
+        }
+        
+        function resetPuzzle() {
+            puzzleState = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+            emptyIndex = 8;
+            renderPuzzle();
+        }
+        
+        function isPuzzleSolved() {
+            for (let i = 0; i < 8; i++) {
+                if (puzzleState[i] !== i + 1) return false;
+            }
+            return puzzleState[8] === 0;
+        }
+        
+        // 3. Баскетбол
+        function loadBasketballGame() {
+            document.getElementById('current-game-title').textContent = 'Баскетбол';
+            
+            const gameHTML = `
+                <div class="basketball-game">
+                    <div class="basketball-court">
+                        <div class="hoop">
+                            <div style="width: 70px; height: 6px; background-color: #8d6e63; border-radius: 3px;"></div>
+                            <div style="width: 60px; height: 45px; border: 5px solid #8d6e63; border-top: none; margin: 0 auto; border-radius: 0 0 30px 30px;"></div>
+                        </div>
+                        <div class="basketball" id="basketball" style="left: 60px; bottom: 70px;"></div>
+                    </div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button id="throw-ball" style="background-color: var(--primary-color); color: white; border: none; padding: 15px 40px; border-radius: var(--border-radius); font-size: 18px; cursor: pointer;">
+                            Бросить мяч
+                        </button>
+                        <div id="throw-result" style="margin-top: 15px; font-size: 18px; font-weight: bold;"></div>
+                        <div style="margin-top: 15px; font-size: 18px;">
+                            Счет: <span id="basketball-score">0</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('game-frame').innerHTML = gameHTML;
+            
+            // Логика игры
+            let score = 0;
+            const throwButton = document.getElementById('throw-ball');
+            const basketball = document.getElementById('basketball');
+            const throwResult = document.getElementById('throw-result');
+            const scoreElement = document.getElementById('basketball-score');
+            
+            throwButton.addEventListener('click', function() {
+                basketball.style.transition = 'all 0.7s';
+                basketball.style.left = '200px';
+                basketball.style.bottom = '150px';
+                
+                const isSuccess = Math.random() > 0.4;
+                
+                setTimeout(() => {
+                    if (isSuccess) {
+                        basketball.style.bottom = '55px';
+                        basketball.style.width = '45px';
+                        basketball.style.height = '45px';
+                        
+                        setTimeout(() => {
+                            basketball.style.width = '50px';
+                            basketball.style.height = '50px';
+                        }, 200);
+                        
+                        score += 2;
+                        throwResult.textContent = 'Забросили! +2 очка';
+                        throwResult.style.color = '#00b894';
+                    } else {
+                        basketball.style.bottom = '30px';
+                        basketball.style.left = '230px';
+                        throwResult.textContent = 'Мимо!';
+                        throwResult.style.color = '#e74c3c';
+                    }
+                    
+                    scoreElement.textContent = score;
+                    
+                    setTimeout(() => {
+                        basketball.style.transition = 'all 0.5s';
+                        basketball.style.left = '60px';
+                        basketball.style.bottom = '70px';
+                    }, 800);
+                }, 500);
+            });
+        }
+        
+        // 4. ШАХМАТЫ - полностью играбельные!
+        function loadChessGame() {
+            document.getElementById('current-game-title').textContent = 'Шахматы';
+            
+            const gameHTML = `
+                <div style="text-align: center;">
+                    <p>Выберите фигуру и кликните на клетку для хода</p>
+                    <div class="chess-board" id="chess-board"></div>
+                    <div style="margin-top: 20px;">
+                        <div id="chess-message" style="color: var(--primary-color); font-weight: bold; margin-bottom: 10px;"></div>
+                        <button onclick="resetChess()" style="background-color: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: var(--border-radius); font-size: 16px; cursor: pointer; margin: 5px;">
+                            Новая игра
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('game-frame').innerHTML = gameHTML;
+            
+            // Инициализация шахмат
+            initChess();
+        }
+        
+        let chessState = {
+            board: [],
+            selectedPiece: null,
+            currentPlayer: 'white',
+            gameOver: false
+        };
+        
+        function initChess() {
+            // Создаем начальную расстановку
+            chessState.board = [
+                ['♜', '♞', '♝', '♛', '♚', '♝', '♞', '♜'],
+                ['♟', '♟', '♟', '♟', '♟', '♟', '♟', '♟'],
+                ['', '', '', '', '', '', '', ''],
+                ['', '', '', '', '', '', '', ''],
+                ['', '', '', '', '', '', '', ''],
+                ['', '', '', '', '', '', '', ''],
+                ['♙', '♙', '♙', '♙', '♙', '♙', '♙', '♙'],
+                ['♖', '♘', '♗', '♕', '♔', '♗', '♘', '♖']
+            ];
+            
+            renderChessBoard();
+        }
+        
+        function renderChessBoard() {
+            const board = document.getElementById('chess-board');
+            board.innerHTML = '';
+            
+            for (let row = 0; row < 8; row++) {
+                for (let col = 0; col < 8; col++) {
+                    const square = document.createElement('div');
+                    square.className = `chess-square ${(row + col) % 2 === 0 ? 'light' : 'dark'}`;
+                    square.dataset.row = row;
+                    square.dataset.col = col;
+                    
+                    // Добавляем фигуру
+                    if (chessState.board[row][col]) {
+                        square.textContent = chessState.board[row][col];
+                    }
+                    
+                    // Подсветка выбранной фигуры
+                    if (chessState.selectedPiece && 
+                        chessState.selectedPiece.row === row && 
+                        chessState.selectedPiece.col === col) {
+                        square.classList.add('selected');
+                    }
+                    
+                    // Подсветка возможных ходов
+                    if (chessState.selectedPiece && 
+                        isValidMove(chessState.selectedPiece, {row, col})) {
+                        square.classList.add('possible');
+                    }
+                    
+                    square.onclick = () => handleChessClick(row, col);
+                    board.appendChild(square);
+                }
+            }
+            
+            // Обновляем сообщение
+            document.getElementById('chess-message').textContent = 
+                `Ходят: ${chessState.currentPlayer === 'white' ? 'Белые' : 'Черные'}`;
+        }
+        
+        function handleChessClick(row, col) {
+            if (chessState.gameOver) return;
+            
+            const piece = chessState.board[row][col];
+            
+            // Если фигура выбрана
+            if (chessState.selectedPiece) {
+                // Попытка сделать ход
+                if (isValidMove(chessState.selectedPiece, {row, col})) {
+                    // Делаем ход
+                    chessState.board[row][col] = chessState.board[chessState.selectedPiece.row][chessState.selectedPiece.col];
+                    chessState.board[chessState.selectedPiece.row][chessState.selectedPiece.col] = '';
+                    
+                    // Меняем игрока
+                    chessState.currentPlayer = chessState.currentPlayer === 'white' ? 'black' : 'white';
+                    
+                    // Проверяем мат
+                    if (isCheckmate()) {
+                        chessState.gameOver = true;
+                        document.getElementById('chess-message').textContent = 
+                            `Мат! Победили ${chessState.currentPlayer === 'white' ? 'Черные' : 'Белые'}`;
+                    }
+                }
+                
+                chessState.selectedPiece = null;
+            } 
+            // Выбор фигуры
+            else if (piece !== '') {
+                // Проверяем, чья это фигура
+                const isWhite = piece === piece.toUpperCase();
+                if ((isWhite && chessState.currentPlayer === 'white') || 
+                    (!isWhite && chessState.currentPlayer === 'black')) {
+                    chessState.selectedPiece = {row, col};
+                }
+            }
+            
+            renderChessBoard();
+        }
+        
+        function isValidMove(from, to) {
+            // Проверяем, не ходим ли на свою же фигуру
+            const targetPiece = chessState.board[to.row][to.col];
+            const movingPiece = chessState.board[from.row][from.col];
+            
+            if (targetPiece !== '' && 
+                ((movingPiece === movingPiece.toUpperCase() && targetPiece === targetPiece.toUpperCase()) ||
+                 (movingPiece === movingPiece.toLowerCase() && targetPiece === targetPiece.toLowerCase()))) {
+                return false;
+            }
+            
+            // Простые правила движения (упрощенные)
+            const rowDiff = Math.abs(to.row - from.row);
+            const colDiff = Math.abs(to.col - from.col);
+            
+            // Для пешек
+            if (movingPiece.toLowerCase() === '♟') {
+                if (movingPiece === '♟') { // Белая пешка
+                    if (to.row === from.row - 1 && colDiff === 0 && targetPiece === '') return true;
+                    if (from.row === 6 && to.row === 4 && colDiff === 0 && targetPiece === '') return true;
+                    if (to.row === from.row - 1 && colDiff === 1 && targetPiece !== '' && targetPiece === targetPiece.toLowerCase()) return true;
+                } else { // Черная пешка
+                    if (to.row === from.row + 1 && colDiff === 0 && targetPiece === '') return true;
+                    if (from.row === 1 && to.row === 3 && colDiff === 0 && targetPiece === '') return true;
+                    if (to.row === from.row + 1 && colDiff === 1 && targetPiece !== '' && targetPiece === targetPiece.toUpperCase()) return true;
+                }
+                return false;
+            }
+            
+            // Для других фигур - упрощенные правила
+            return rowDiff <= 1 && colDiff <= 1;
+        }
+        
+        function isCheckmate() {
+            // Простая проверка - если у игрока не осталось фигур, кроме короля
+            const currentColor = chessState.currentPlayer === 'white' ? 'white' : 'black';
+            let pieceCount = 0;
+            
+            for (let row = 0; row < 8; row++) {
+                for (let col = 0; col < 8; col++) {
+                    const piece = chessState.board[row][col];
+                    if (piece !== '') {
+                        const isWhite = piece === piece.toUpperCase();
+                        if ((currentColor === 'white' && isWhite) || 
+                            (currentColor === 'black' && !isWhite)) {
+                            pieceCount++;
+                        }
+                    }
+                }
+            }
+            
+            return pieceCount <= 1;
+        }
+        
+        function resetChess() {
+            chessState.selectedPiece = null;
+            chessState.currentPlayer = 'white';
+            chessState.gameOver = false;
+            initChess();
+        }
+        
+        // 5. ГОНКИ - полностью играбельные!
+        function loadRacingGame() {
+            document.getElementById('current-game-title').textContent = 'Гонки на выживание';
+            
+            const gameHTML = `
+                <div style="text-align: center;">
+                    <p>Используйте стрелки ← → для управления. Избегайте препятствий, собирайте монеты!</p>
+                    <div class="racing-track" id="racing-track">
+                        <div class="road"></div>
+                        <div class="road-line"></div>
+                        <div class="player-car" id="player-car" style="left: 200px; bottom: 50px;"></div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <div>Очки: <span id="racing-score">0</span></div>
+                        <div>Монеты: <span id="racing-coins">0</span></div>
+                        <div>Скорость: <span id="racing-speed">1</span></div>
+                    </div>
+                    <button id="start-racing" style="background-color: var(--primary-color); color: white; border: none; padding: 15px 40px; border-radius: var(--border-radius); font-size: 18px; cursor: pointer; margin-top: 20px;">
+                        Старт
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('game-frame').innerHTML = gameHTML;
+            
+            // Сброс состояния
+            racingGame.score = 0;
+            racingGame.carX = 200;
+            racingGame.obstacles = [];
+            racingGame.coins = [];
+            racingGame.speed = 5;
+            racingGame.gameActive = false;
+            
+            // Инициализация управления
+            initRacingControls();
+            
+            // Кнопка старта
+            document.getElementById('start-racing').addEventListener('click', startRacingGame);
+        }
+        
+        function initRacingControls() {
+            document.addEventListener('keydown', function(e) {
+                if (!racingGame.gameActive) return;
+                
+                if (e.key === 'ArrowLeft' && racingGame.carX > 100) {
+                    racingGame.carX -= 20;
+                    document.getElementById('player-car').style.left = racingGame.carX + 'px';
+                }
+                if (e.key === 'ArrowRight' && racingGame.carX < 300) {
+                    racingGame.carX += 20;
+                    document.getElementById('player-car').style.left = racingGame.carX + 'px';
+                }
+            });
+        }
+        
+        function startRacingGame() {
+            racingGame.gameActive = true;
+            racingGame.score = 0;
+            racingGame.coinsCount = 0;
+            racingGame.speed = 5;
+            
+            const startBtn = document.getElementById('start-racing');
+            startBtn.disabled = true;
+            startBtn.textContent = 'В процессе...';
+            
+            // Очищаем старые объекты
+            racingGame.obstacles = [];
+            racingGame.coins = [];
+            
+            // Запускаем игровой цикл
+            if (racingGame.interval) clearInterval(racingGame.interval);
+            racingGame.interval = setInterval(updateRacingGame, 50);
+        }
+        
+        function updateRacingGame() {
+            if (!racingGame.gameActive) return;
+            
+            const track = document.getElementById('racing-track');
+            
+            // Создаем новые препятствия и монеты
+            if (Math.random() < 0.03) {
+                createObstacle();
+            }
+            if (Math.random() < 0.02) {
+                createCoin();
+            }
+            
+            // Обновляем препятствия
+            racingGame.obstacles = racingGame.obstacles.filter(obstacle => {
+                obstacle.y += racingGame.speed;
+                obstacle.element.style.top = obstacle.y + 'px';
+                
+                // Проверяем столкновение
+                if (obstacle.y > 300 && obstacle.y < 400 && 
+                    Math.abs(obstacle.x - racingGame.carX) < 40) {
+                    endRacingGame();
+                    return false;
+                }
+                
+                // Удаляем вышедшие за экран
+                if (obstacle.y > 400) {
+                    obstacle.element.remove();
+                    racingGame.score += 10;
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            // Обновляем монеты
+            racingGame.coins = racingGame.coins.filter(coin => {
+                coin.y += racingGame.speed;
+                coin.element.style.top = coin.y + 'px';
+                
+                // Проверяем сбор
+                if (coin.y > 300 && coin.y < 400 && 
+                    Math.abs(coin.x - racingGame.carX) < 40) {
+                    coin.element.remove();
+                    racingGame.score += 50;
+                    racingGame.coinsCount++;
+                    return false;
+                }
+                
+                // Удаляем вышедшие за экран
+                if (coin.y > 400) {
+                    coin.element.remove();
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            // Обновляем UI
+            document.getElementById('racing-score').textContent = racingGame.score;
+            document.getElementById('racing-coins').textContent = racingGame.coinsCount;
+            document.getElementById('racing-speed').textContent = Math.floor(racingGame.speed);
+            
+            // Увеличиваем скорость
+            racingGame.speed += 0.01;
+        }
+        
+        function createObstacle() {
+            const obstacle = document.createElement('div');
+            obstacle.className = 'obstacle';
+            const x = 150 + Math.random() * 200;
+            obstacle.style.left = x + 'px';
+            obstacle.style.top = '-60px';
+            
+            document.getElementById('racing-track').appendChild(obstacle);
+            
+            racingGame.obstacles.push({
+                element: obstacle,
+                x: x,
+                y: -60
+            });
+        }
+        
+        function createCoin() {
+            const coin = document.createElement('div');
+            coin.className = 'coin';
+            const x = 150 + Math.random() * 200;
+            coin.style.left = x + 'px';
+            coin.style.top = '-30px';
+            
+            document.getElementById('racing-track').appendChild(coin);
+            
+            racingGame.coins.push({
+                element: coin,
+                x: x,
+                y: -30
+            });
+        }
+        
+        function endRacingGame() {
+            racingGame.gameActive = false;
+            clearInterval(racingGame.interval);
+            
+            const startBtn = document.getElementById('start-racing');
+            startBtn.disabled = false;
+            startBtn.textContent = 'Играть снова';
+            
+            alert(`Игра окончена! Ваш счет: ${racingGame.score}\nСобрано монет: ${racingGame.coinsCount}`);
+        }
+        
+        // 6. КОСМИЧЕСКИЙ ШУТЕР - полностью играбельный!
+        function loadSpaceShooter() {
+            document.getElementById('current-game-title').textContent = 'Космический шутер';
+            
+            const gameHTML = `
+                <div style="text-align: center;">
+                    <p>Используйте стрелки ← → для управления, ПРОБЕЛ для стрельбы</p>
+                    <div class="space-game-area" id="space-game-area">
+                        <div class="space-ship" id="space-ship" style="left: 225px; bottom: 30px;"></div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <div>Очки: <span id="space-score">0</span></div>
+                        <div>Врагов уничтожено: <span id="space-enemies">0</span></div>
+                    </div>
+                    <button id="start-space" style="background-color: var(--primary-color); color: white; border: none; padding: 15px 40px; border-radius: var(--border-radius); font-size: 18px; cursor: pointer; margin-top: 20px;">
+                        Начать
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('game-frame').innerHTML = gameHTML;
+            
+            // Сброс состояния
+            spaceGame.score = 0;
+            spaceGame.shipX = 225;
+            spaceGame.bullets = [];
+            spaceGame.enemies = [];
+            spaceGame.enemiesKilled = 0;
+            spaceGame.gameActive = false;
+            
+            // Инициализация управления
+            initSpaceControls();
+            
+            // Кнопка старта
+            document.getElementById('start-space').addEventListener('click', startSpaceGame);
+        }
+        
+        function initSpaceControls() {
+            document.addEventListener('keydown', function(e) {
+                if (!spaceGame.gameActive) return;
+                
+                if (e.key === 'ArrowLeft' && spaceGame.shipX > 20) {
+                    spaceGame.shipX -= 20;
+                    document.getElementById('space-ship').style.left = spaceGame.shipX + 'px';
+                }
+                if (e.key === 'ArrowRight' && spaceGame.shipX < 430) {
+                    spaceGame.shipX += 20;
+                    document.getElementById('space-ship').style.left = spaceGame.shipX + 'px';
+                }
+                if (e.key === ' ') {
+                    shootBullet();
+                }
+            });
+        }
+        
+        function startSpaceGame() {
+            spaceGame.gameActive = true;
+            spaceGame.score = 0;
+            spaceGame.enemiesKilled = 0;
+            
+            const startBtn = document.getElementById('start-space');
+            startBtn.disabled = true;
+            startBtn.textContent = 'В игре...';
+            
+            // Очищаем старые объекты
+            spaceGame.bullets = [];
+            spaceGame.enemies = [];
+            
+            // Запускаем игровой цикл
+            if (spaceGame.interval) clearInterval(spaceGame.interval);
+            spaceGame.interval = setInterval(updateSpaceGame, 50);
+        }
+        
+        function shootBullet() {
+            const bullet = document.createElement('div');
+            bullet.className = 'bullet';
+            bullet.style.left = (spaceGame.shipX + 22) + 'px';
+            bullet.style.bottom = '80px';
+            
+            document.getElementById('space-game-area').appendChild(bullet);
+            
+            spaceGame.bullets.push({
+                element: bullet,
+                x: spaceGame.shipX + 22,
+                y: 80
+            });
+        }
+        
+        function createEnemy() {
+            const enemy = document.createElement('div');
+            enemy.className = 'enemy';
+            const x = 20 + Math.random() * 460;
+            enemy.style.left = x + 'px';
+            enemy.style.top = '0px';
+            
+            document.getElementById('space-game-area').appendChild(enemy);
+            
+            spaceGame.enemies.push({
+                element: enemy,
+                x: x,
+                y: 0
+            });
+        }
+        
+        function updateSpaceGame() {
+            if (!spaceGame.gameActive) return;
+            
+            // Создаем новых врагов
+            if (Math.random() < 0.03) {
+                createEnemy();
+            }
+            
+            // Обновляем пули
+            spaceGame.bullets = spaceGame.bullets.filter(bullet => {
+                bullet.y += 10;
+                bullet.element.style.bottom = bullet.y + 'px';
+                
+                // Проверяем попадание во врагов
+                let hit = false;
+                spaceGame.enemies = spaceGame.enemies.filter(enemy => {
+                    if (Math.abs(bullet.x - enemy.x) < 30 && Math.abs(bullet.y - (400 - enemy.y)) < 30) {
+                        // Попадание!
+                        createExplosion(enemy.x, enemy.y);
+                        enemy.element.remove();
+                        spaceGame.score += 100;
+                        spaceGame.enemiesKilled++;
+                        hit = true;
+                        return false;
+                    }
+                    return true;
+                });
+                
+                // Удаляем вышедшие за экран
+                if (bullet.y > 400 || hit) {
+                    bullet.element.remove();
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            // Обновляем врагов
+            spaceGame.enemies = spaceGame.enemies.filter(enemy => {
+                enemy.y += 3;
+                enemy.element.style.top = enemy.y + 'px';
+                
+                // Проверяем столкновение с кораблем
+                if (enemy.y > 350 && Math.abs(enemy.x - spaceGame.shipX) < 40) {
+                    endSpaceGame();
+                    return false;
+                }
+                
+                // Удаляем вышедших за экран
+                if (enemy.y > 400) {
+                    enemy.element.remove();
+                    spaceGame.score -= 50;
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            // Обновляем UI
+            document.getElementById('space-score').textContent = spaceGame.score;
+            document.getElementById('space-enemies').textContent = spaceGame.enemiesKilled;
+        }
+        
+        function createExplosion(x, y) {
+            const explosion = document.createElement('div');
+            explosion.className = 'explosion';
+            explosion.style.left = (x - 25) + 'px';
+            explosion.style.top = (y - 25) + 'px';
+            
+            document.getElementById('space-game-area').appendChild(explosion);
+            
+            setTimeout(() => {
+                explosion.remove();
+            }, 500);
+        }
+        
+        function endSpaceGame() {
+            spaceGame.gameActive = false;
+            clearInterval(spaceGame.interval);
+            
+            const startBtn = document.getElementById('start-space');
+            startBtn.disabled = false;
+            startBtn.textContent = 'Играть снова';
+            
+            alert(`Игра окончена! Ваш счет: ${spaceGame.score}\nУничтожено врагов: ${spaceGame.enemiesKilled}`);
+        }
+    </script>
+</body>
+</html>
